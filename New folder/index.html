@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CiptaPratamaMandiri</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f4f9f4;
+      color: #1a2e1f;
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 260px;
+      background: #0f2a1a;
+      color: #d4f0d4;
+      padding: 30px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 20px rgba(0, 30, 10, 0.15);
+      border-right: 2px solid #2d6b3f;
+      transition: 0.3s;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #b2f0b2;
+      border-bottom: 2px solid #2d6b3f;
+      padding-bottom: 18px;
+      margin-bottom: 30px;
+    }
+    .sidebar-brand i {
+      color: #7ed47e;
+      margin-right: 10px;
+    }
+    .sidebar-brand span {
+      font-weight: 300;
+      color: #9fd89f;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .sidebar-nav a {
+      color: #c8e6c8;
+      text-decoration: none;
+      font-size: 1.15rem;
+      padding: 12px 18px;
+      border-radius: 40px;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 500;
+      border-left: 4px solid transparent;
+    }
+
+    .sidebar-nav a i {
+      width: 24px;
+      font-size: 1.3rem;
+      color: #7ed47e;
+    }
+
+    .sidebar-nav a:hover {
+      background: #1d4a2b;
+      color: #eaffea;
+      border-left-color: #7ed47e;
+      box-shadow: 0 0 0 2px #2d6b3f40;
+    }
+
+    .sidebar-nav a.active {
+      background: #1d4a2b;
+      border-left-color: #a3f0a3;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 30, 0, 0.3);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 0.9rem;
+      color: #8bb88b;
+      border-top: 1px solid #2d6b3f;
+      padding-top: 20px;
+      text-align: center;
+    }
+
+    .sidebar-footer i {
+      color: #7ed47e;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      flex: 1;
+      padding: 0 30px 30px;
+      max-width: calc(100% - 260px);
+      background: #f4f9f4;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* header atas (mobile friendly) */
+    .top-header {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      background: #f4f9f4;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 2px solid #b8d9b8;
+    }
+
+    .top-header .logo-mobile {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #0f2a1a;
+    }
+    .top-header .logo-mobile i {
+      color: #2b7a3b;
+    }
+
+    .hamburger {
+      font-size: 2rem;
+      cursor: pointer;
+      color: #1a3d24;
+      background: none;
+      border: none;
+      padding: 0 12px;
+    }
+
+    /* hero */
+    .hero {
+      padding: 40px 0 30px;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 350px;
+    }
+
+    .badge {
+      background: #1d4a2b;
+      color: #e5ffe5;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 8px rgba(0, 40, 0, 0.1);
+    }
+
+    .hero-text h2 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0f2a1a;
+    }
+    .hero-text h2 span {
+      color: #1f7a34;
+      border-bottom: 4px solid #6fbf6f;
+    }
+
+    .hero-text p {
+      font-size: 1.25rem;
+      margin: 22px 0 30px;
+      color: #1f4028;
+      max-width: 500px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #1b6b32;
+      color: white;
+      box-shadow: 0 6px 16px rgba(20, 80, 30, 0.25);
+    }
+    .btn-primary:hover {
+      background: #115225;
+      transform: scale(1.02);
+      box-shadow: 0 10px 24px rgba(0, 50, 10, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1b6b32;
+      color: #1b6b32;
+    }
+    .btn-outline:hover {
+      background: #1b6b32;
+      color: white;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      width: 380px;
+      border-radius: 40px 40px 40px 0;
+      box-shadow: 0 20px 40px rgba(0, 40, 10, 0.15);
+      background: white;
+      padding: 6px;
+      border: 2px solid #b8e0b8;
+    }
+
+    /* section */
+    section {
+      padding: 60px 0 40px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0f2a1a;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: #1f542f;
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin-bottom: 40px;
+      border-left: 6px solid #4fa84f;
+      padding-left: 22px;
+    }
+
+    /* services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 32px;
+      box-shadow: 0 8px 24px rgba(0, 30, 0, 0.04);
+      border: 1px solid #cfe6cf;
+      transition: 0.3s;
+      text-align: center;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: #4fa84f;
+      box-shadow: 0 16px 32px rgba(30, 90, 30, 0.08);
+    }
+    .service-card i {
+      font-size: 2.8rem;
+      color: #1f7a34;
+      margin-bottom: 18px;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #0f2a1a;
+    }
+    .service-card p {
+      color: #2c5436;
+    }
+
+    /* projects */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 30px;
+    }
+
+    .project-item {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.03);
+      border: 1px solid #d1e6d1;
+      transition: 0.25s;
+    }
+    .project-item:hover {
+      transform: scale(1.01);
+      border-color: #4fa84f;
+      box-shadow: 0 16px 32px rgba(0, 40, 0, 0.07);
+    }
+    .project-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #c2ddc2;
+    }
+    .project-info {
+      padding: 22px 22px 26px;
+    }
+    .project-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+    .project-info p {
+      color: #1f4628;
+      margin-bottom: 14px;
+    }
+    .tag {
+      display: inline-block;
+      background: #e2f2e2;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #145a24;
+      margin-right: 6px;
+    }
+
+    /* contact */
+    .contact-wrap {
+      background: #e5f2e5;
+      border-radius: 60px 60px 30px 30px;
+      padding: 46px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #b6d9b6;
+    }
+    .contact-info h3 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+    .contact-info p {
+      color: #1b4023;
+    }
+    .contact-email {
+      background: white;
+      padding: 8px 22px 8px 28px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid #98c798;
+      margin-top: 20px;
+    }
+    .contact-email i {
+      font-size: 1.6rem;
+      color: #1f7a34;
+    }
+    .contact-email span {
+      font-weight: 500;
+      color: #0a2a14;
+    }
+
+    .contact-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background: white;
+      border-radius: 40px;
+      margin: 0 5px;
+      color: #1b6b32;
+      font-size: 1.6rem;
+      transition: 0.2s;
+      border: 1px solid #b0d6b0;
+    }
+    .contact-social a:hover {
+      background: #1b6b32;
+      color: white;
+      border-color: #1b6b32;
+      transform: translateY(-4px);
+    }
+
+    /* footer */
+    footer {
+      background: #0f2a1a;
+      color: #c6e6c6;
+      padding: 30px 0;
+      text-align: center;
+      border-radius: 40px 40px 0 0;
+      margin-top: 20px;
+    }
+    footer .footer-brand {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #daf5da;
+    }
+    footer small {
+      opacity: 0.7;
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* ===== responsive ===== */
+    @media (max-width: 880px) {
+      .sidebar {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        height: 100%;
+        z-index: 999;
+        box-shadow: 6px 0 30px rgba(0,20,0,0.2);
+        border-right: 2px solid #2d6b3f;
+        transition: transform 0.3s ease;
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        display: flex;
+        transform: translateX(0);
+      }
+
+      .main-content {
+        max-width: 100%;
+        padding: 0 18px 20px;
+      }
+
+      .top-header {
+        display: flex;
+        position: sticky;
+        top: 0;
+        background: #f4f9f4;
+        z-index: 50;
+        padding: 12px 0;
+        border-bottom: 2px solid #b8d9b8;
+      }
+
+      .hero-text h2 {
+        font-size: 2.6rem;
+      }
+
+      .contact-wrap {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+      }
+      .contact-email {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hero-text h2 {
+        font-size: 2.2rem;
+      }
+      .btn {
+        padding: 12px 24px;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    /* overlay */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 20, 0, 0.4);
+      z-index: 998;
+      backdrop-filter: blur(3px);
+    }
+    .overlay.active {
+      display: block;
+    }
+
+    .fade-in {
+      animation: fadeUp 0.6s ease forwards;
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- OVERLAY (sidebar mobile) -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fas fa-leaf"></i>Cipta<span>Pratama
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#beranda" class="active"><i class="fas fa-home"></i> Beranda</a>
+      <a href="#layanan"><i class="fas fa-cogs"></i> Layanan</a>
+      <a href="#projects"><i class="fas fa-folder-open"></i> Proyek</a>
+      <a href="#contact"><i class="fas fa-envelope"></i> Kontak</a>
+    </nav>
+    <div class="sidebar-footer">
+      <i class="fas fa-seedling"></i>  hijau & berkelanjutan
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <!-- top header mobile -->
+    <div class="top-header">
+      <div class="logo-mobile">
+        <i class="fas fa-leaf"></i> Cipta<span style="font-weight:300;">Pratama</span>Mandiri
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Buka sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="container">
+
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="hero-grid">
+          <div class="hero-text fade-in">
+            <div class="badge"><i class="fas fa-code"></i>  Web Developer Profesional</div>
+            <h2>Solusi <span>Digital Hijau</span> <br>untuk Masa Depan</h2>
+            <p>Kami menciptakan website modern, ramah lingkungan, dan berorientasi pada keberlanjutan bisnis Anda.</p>
+            <div class="btn-group">
+              <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+              <a href="#contact" class="btn btn-outline">Hubungi Kami</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="https://placehold.co/600x400/1f6b32/white?text=CiptaPratamaMandiri" alt="CiptaPratamaMandiri">
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services">
+        <h2 class="section-title">Layanan Unggulan</h2>
+        <div class="section-sub">Solusi teknologi dengan sentuhan hijau untuk kebutuhan digital Anda.</div>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fas fa-laptop-code"></i>
+            <h3>Web Development</h3>
+            <p>Website responsif, cepat, dan ramah SEO dengan kode bersih.</p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Mobile First</h3>
+            <p>Pengalaman optimal di semua perangkat, dari ponsel hingga desktop.</p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-paint-brush"></i>
+            <h3>UI/UX Design</h3>
+            <p>Desain intuitif, estetis, dan ramah pengguna.</p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Deployment & Maintenance</h3>
+            <p>Hosting, domain, dan pemeliharaan rutin untuk performa terbaik.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" style="background: #ebf5eb; border-radius: 60px; padding: 40px 30px;">
+        <h2 class="section-title">Proyek Terbaru</h2>
+        <div class="section-sub">Beberapa karya digital yang telah kami selesaikan.</div>
+        <div class="project-grid">
+          <div class="project-item">
+            <img src="https://placehold.co/600x400/2d7840/white?text=Proyek+1" alt="Project 1">
+            <div class="project-info">
+              <h3>Landing Page Bisnis</h3>
+              <p>Desain hijau dengan konversi tinggi untuk startup.</p>
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">JS</span>
+            </div>
+          </div>
+          <div class="project-item">
+            <img src="https://placehold.co/600x400/36804a/white?text=Proyek+2" alt="Project 2">
+            <div class="project-info">
+              <h3>Dashboard Admin</h3>
+              <p>Sistem manajemen dengan grafik interaktif.</p>
+              <span class="tag">React</span>
+              <span class="tag">Tailwind</span>
+            </div>
+          </div>
+          <div class="project-item">
+            <img src="https://placehold.co/600x400/2b6f3a/white?text=Proyek+3" alt="Project 3">
+            <div class="project-info">
+              <h3>E-commerce UMKM</h3>
+              <p>Toko online dengan fitur keranjang & pembayaran.</p>
+              <span class="tag">Laravel</span>
+              <span class="tag">Vue</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="contact-wrap">
+          <div class="contact-info">
+            <h3><i class="fas fa-handshake" style="margin-right: 12px; color: #1f7a34;"></i>Hubungi Kami</h3>
+            <p>Mari diskusikan ide Anda menjadi solusi digital.</p>
+            <div class="contact-email">
+              <i class="fas fa-envelope"></i>
+              <span>hello@ciptapratamamandiri.dev</span>
+            </div>
+          </div>
+          <div class="contact-social">
+            <a href="#" aria-label="Whatsapp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <div class="footer-brand">CiptaPratamaMandiri</div>
+        <p style="margin-top: 6px;">&copy; 2026 All rights reserved.</p>
+        <small><i class="fas fa-recycle"></i>  dibuat dengan nuansa hijau</small>
+      </footer>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    (function() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navLinks = sidebar.querySelectorAll('.sidebar-nav a');
+
+      // buka/tutup sidebar
+      function toggleSidebar() {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+        // ganti icon hamburger
+        const icon = hamburger.querySelector('i');
+        if (sidebar.classList.contains('open')) {
+          icon.className = 'fas fa-times';
+        } else {
+          icon.className = 'fas fa-bars';
+        }
+      }
+
+      hamburger.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleSidebar();
+      });
+
+      // tutup saat overlay di klik
+      overlay.addEventListener('click', function() {
+        if (sidebar.classList.contains('open')) {
+          toggleSidebar();
+        }
+      });
+
+      // tutup sidebar saat link diklik (mobile)
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 880 && sidebar.classList.contains('open')) {
+            toggleSidebar();
+          }
+          // aktifkan class active
+          navLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+
+      // saat resize ke desktop, pastikan sidebar tidak mengganggu
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 880) {
+          if (sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+            const icon = hamburger.querySelector('i');
+            icon.className = 'fas fa-bars';
+          }
+        }
+      });
+
+      // smooth scroll + active link update (opsional)
+      const sections = document.querySelectorAll('section[id]');
+      window.addEventListener('scroll', function() {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 120;
+          if (scrollY >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
